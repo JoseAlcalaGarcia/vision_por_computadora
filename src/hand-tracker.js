@@ -1,7 +1,4 @@
-import {
-  FilesetResolver,
-  HandLandmarker
-} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
+import { FilesetResolver, HandLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
 import { WASM_BASE, MODEL_URL, MAX_HANDS, DETECTION_CONFIDENCE, PRESENCE_CONFIDENCE, TRACKING_CONFIDENCE } from "./config.js";
 
 export class HandTracker {

@@ -12,9 +12,9 @@
   <main class="app">
     <header class="topbar">
       <div>
-        <p class="eyebrow">LABORATORIO CV · FASE 2</p>
+        <p class="eyebrow">LABORATORIO CV · FASE 3</p>
         <h1>Seguimiento de manos</h1>
-        <p class="subtitle">Detección local con MediaPipe · sin comandos ni conexión al backend</p>
+        <p class="subtitle">Detección local con MediaPipe · simulación de movimientos sin conexión al backend</p>
       </div>
       <div class="status" id="appStatus" data-state="idle"><span class="dot"></span><span id="appStatusText">Cámara apagada</span></div>
     </header>
@@ -46,11 +46,11 @@
       </aside>
     </section>
 
-    <section class="bottom-grid">
+    <section class="info-card movements"><h2>Movimientos · simulación local</h2><p id="gestureStatus" role="status">DETENIDO</p><button id="halt" class="secondary">DETENER / deshabilitar</button> <button id="enable" class="primary" disabled>Habilitar gestos</button><div class="table-wrap"><table><thead><tr><th>Código</th><th>Movimiento</th><th>Gesto</th><th>Estado</th></tr></thead><tbody id="commands"></tbody></table></div><h2>Eventos locales</h2><pre id="events" aria-label="Eventos locales"></pre></section><section class="bottom-grid">
       <article class="info-card"><h2>Estado del módulo</h2><div class="info-row"><span>Modelo</span><strong id="modelStatus">Sin inicializar</strong></div><div class="info-row"><span>Seguimiento</span><strong id="handsCount">0 manos</strong></div><div class="info-row"><span>Procesamiento</span><strong id="processStatus">En espera</strong></div></article>
-      <article class="info-card"><h2>Acerca de la detección</h2><p>MediaPipe Hand Landmarker devuelve 21 landmarks por mano. Esta fase muestra puntos y conexiones, así como la lateralidad estimada. Aún no interpreta gestos ni activa movimientos.</p></article>
+      <article class="info-card"><h2>Acerca de la detección</h2><p>MediaPipe Hand Landmarker devuelve 21 landmarks por mano. Esta fase muestra puntos y conexiones, así como la lateralidad estimada. Los gestos generan únicamente eventos locales.</p></article>
     </section>
-    <footer>Laboratorio de visión artificial · Fase 2 · Modo local</footer>
+    <footer>Laboratorio de visión artificial · Fase 3 · Modo local</footer>
   </main>
   <script type="module" src="./src/main.js"></script>
 </body>

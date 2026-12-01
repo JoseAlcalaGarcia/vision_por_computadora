@@ -60,3 +60,6 @@ El video se presenta en espejo. La etiqueta de lateralidad de MediaPipe puede de
 - La carga del modelo requiere Internet.
 - En dispositivos sin soporte GPU, el inicializador puede fallar; en una siguiente iteración se puede agregar fallback CPU.
 - El FPS mostrado estima ciclos de detección por segundo y puede fluctuar.
+
+## Fase 3: simulación
+Tabla de ocho movimientos con códigos históricos 1–8 (no IDs de BD). Direcciones respecto a la vista espejo. Extiende exclusivamente el índice o pulgar indicado; pliega los demás dedos. Mantén 250 ms. Un gesto incompatible detiene el anterior; pérdida durante 200 ms detiene. DETENER deshabilita gestos hasta habilitarlos manualmente. No hay REST, WSS ni control físico. Umbrales iniciales pendientes de ajuste con cámara real.
