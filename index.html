@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>Laboratorio CV — Seguimiento de manos</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LABORATORIO CV · FASE 2</p>
+        <h1>Seguimiento de manos</h1>
+        <p class="subtitle">Detección local con MediaPipe · sin comandos ni conexión al backend</p>
+      </div>
+      <div class="status" id="appStatus" data-state="idle"><span class="dot"></span><span id="appStatusText">Cámara apagada</span></div>
+    </header>
+
+    <section class="workspace">
+      <article class="camera-card">
+        <div class="camera-head">
+          <div><h2>Vista de cámara</h2><p id="trackingText">Esperando inicio</p></div>
+          <div class="stats"><span>FPS</span><strong id="fps">—</strong></div>
+        </div>
+        <div class="video-stage" id="videoStage">
+          <video id="cameraVideo" playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div class="placeholder" id="placeholder"><div class="camera-icon">◉</div><strong>Cámara desactivada</strong><span>Presiona “Iniciar cámara” y concede permiso.</span></div>
+        </div>
+        <div class="controls">
+          <button id="startBtn" class="primary">Iniciar cámara</button>
+          <button id="stopBtn" class="secondary" disabled>Cerrar cámara</button>
+        </div>
+        <p class="privacy"><span class="shield">◆</span> El video se procesa en este navegador. No se graba ni se transmite.</p>
+      </article>
+
+      <aside class="side-card">
+        <h2>Seguimiento</h2>
+        <p class="side-desc">Las manos detectadas y sus landmarks aparecerán aquí.</p>
+        <div class="hand-panel" id="leftHand"><div class="hand-title"><span class="hand-icon">←</span> Mano izquierda</div><div class="hand-state">No detectada</div><small>21 puntos · landmarks</small></div>
+        <div class="hand-panel" id="rightHand"><div class="hand-title"><span class="hand-icon">→</span> Mano derecha</div><div class="hand-state">No detectada</div><small>21 puntos · landmarks</small></div>
+        <div class="legend"><span class="legend-line"></span> Conexiones <span class="legend-dot"></span> Landmarks</div>
+      </aside>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="info-card"><h2>Estado del módulo</h2><div class="info-row"><span>Modelo</span><strong id="modelStatus">Sin inicializar</strong></div><div class="info-row"><span>Seguimiento</span><strong id="handsCount">0 manos</strong></div><div class="info-row"><span>Procesamiento</span><strong id="processStatus">En espera</strong></div></article>
+      <article class="info-card"><h2>Acerca de la detección</h2><p>MediaPipe Hand Landmarker devuelve 21 landmarks por mano. Esta fase muestra puntos y conexiones, así como la lateralidad estimada. Aún no interpreta gestos ni activa movimientos.</p></article>
+    </section>
+    <footer>Laboratorio de visión artificial · Fase 2 · Modo local</footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
